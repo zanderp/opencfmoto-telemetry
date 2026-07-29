@@ -1,0 +1,18 @@
+{
+  "name": "opencfmoto-telemetry",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Anonymous install ping + crash ingest for OpenCfMoto (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute opencfmoto-telemetry --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute opencfmoto-telemetry --local --file=./schema.sql",
+    "stats": "wrangler d1 execute opencfmoto-telemetry --command \"SELECT COUNT(*) AS devices FROM devices; SELECT COUNT(*) AS crashes FROM events WHERE type='crash';\""
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260722.1",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.26.0"
+  }
+}

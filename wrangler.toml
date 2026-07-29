@@ -1,0 +1,14 @@
+name = "opencfmoto-telemetry"
+main = "src/index.ts"
+compatibility_date = "2026-07-01"
+
+# Create once:  npx wrangler d1 create opencfmoto-telemetry
+# Then paste the database_id below and run:  npm run db:init
+[[d1_databases]]
+binding = "DB"
+database_name = "opencfmoto-telemetry"
+database_id = "8970687c-0d7a-44db-9fb7-0b051d412f9a"
+
+[vars]
+# Optional: require Authorization: Bearer <token> for GET /v1/stats
+# Set with:  npx wrangler secret put ADMIN_TOKEN
